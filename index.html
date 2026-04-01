@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的代码空间 | 个人主页</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* ====== 颜色与全局变量 ====== */
+        :root {
+            --primary-color: #2ea44f; /* GitHub 绿 */
+            --bg-color: #f6f8fa;
+            --text-main: #24292f;
+            --text-muted: #57606a;
+            --card-bg: #ffffff;
+        }
+
+        /* ====== 基础重置 ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        /* ====== 导航栏 ====== */
+        nav {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--card-bg);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* ====== 头部区域 (Hero) ====== */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--bg-color) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #2c974b;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* ====== 项目展示区 ====== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid #d0d7de;
+            border-radius: 8px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            border-color: var(--primary-color);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: #ddf4ff;
+            color: #0969da;
+            border-radius: 2em;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        /* ====== 页脚 ====== */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--card-bg);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #d0d7de;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MyBrand.</div>
+        <div class="nav-links">
+            <a href="#projects">项目</a>
+            <a href="https://github.com/你的GitHub用户名" target="_blank">GitHub</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>你好，我是 [你的名字] 👋</h1>
+        <p>我是一名充满热情的开发者，专注于构建优雅、高效的数字体验。探索我的代码世界吧。</p>
+        <a href="#projects" class="btn">查看我的工作</a>
+    </header>
+
+    <main class="container">
+        <h2 id="projects" class="section-title">精选项目</h2>
+        <div class="grid">
+            
+            <a href="你的项目链接1" class="card" target="_blank">
+                <h3>Awesome Project 1</h3>
+                <p>这是一个很棒的开源工具，可以帮助开发者提高工作效率。使用了最新的前端技术栈构建。</p>
+                <div>
+                    <span class="tag">Vue.js</span>
+                    <span class="tag">TypeScript</span>
+                </div>
+            </a>
+
+            <a href="你的项目链接2" class="card" target="_blank">
+                <h3>Data Visualizer</h3>
+                <p>一个用于将复杂数据集转化为直观图表的轻量级库。数据展示更加优雅。</p>
+                <div>
+                    <span class="tag">Python</span>
+                    <span class="tag">D3.js</span>
+                </div>
+            </a>
+
+            <a href="你的项目链接3" class="card" target="_blank">
+                <h3>个人博客系统</h3>
+                <p>从零开始搭建的极简博客系统，支持 Markdown 渲染和深色模式。</p>
+                <div>
+                    <span class="tag">React</span>
+                    <span class="tag">Node.js</span>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 [你的名字]. 构建于 GitHub Pages.</p>
+    </footer>
+
+</body>
+</html>
